@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
     <head>
+        <meta charset="utf-8">
         <title>TODO</title>
     </head>
     <body>
-        todo: todolist
+        <h1>Welcome to TODOLIST</h1>
+        <p><a href="{% url 'todolist:register' %}">Create an account</a></p>
+        <p><a href="{% url 'todolist:login' %}">Log in</a></p>
     </body>
 </html>
