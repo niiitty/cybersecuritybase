@@ -37,3 +37,10 @@ def mainView(request):
     
     tasks = Task.objects.filter(user=request.user)
     return render(request, "todolist/main.html", {"tasks": tasks})
+
+
+def removeView(request, task_id):
+    if request.method == "POST":
+        task = Task.objects.get(pk=task_id)
+        task.delete()
+    return redirect("todolist:main")
