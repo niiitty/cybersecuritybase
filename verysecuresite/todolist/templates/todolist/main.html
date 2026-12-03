@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>TODO:</title>
+    </head>
+    <body>
+        <form method="post">
+            {% csrf_token %}
+            <label for="task">Add task to do: </label>
+            <input type="text" name="task" id="task" size="50" required />
+            <input type="submit" value="Add task" />
+        </form>
+        <h2>TODO:</h2>
+        {% for task in tasks %}
+        <ul>
+            <li>{{task.task}}</li>
+        </ul>
+        {% endfor %}
+    </body>
+</html>

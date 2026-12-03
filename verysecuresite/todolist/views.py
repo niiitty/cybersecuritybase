@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from .models import Task
 
 
 def indexView(request):
@@ -28,3 +29,11 @@ def registerView(request):
         form = RegistrationForm()
 
     return render(request, "todolist/register.html", {"form": form})
+
+
+def mainView(request):
+    if request.method == "POST":
+        Task.objects.create(user=request.user, task=request.POST.get("task"))
+    
+    tasks = Task.objects.filter(user=request.user)
+    return render(request, "todolist/main.html", {"tasks": tasks})
