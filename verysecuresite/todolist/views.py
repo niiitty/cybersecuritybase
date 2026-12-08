@@ -49,8 +49,10 @@ def get_user(username, password):
     sql = f"SELECT rowid, username FROM users WHERE username = '{username}' AND password = '{password}'"
     # with username input = admin' --
     # SELECT rowid, username FROM users WHERE username = 'admin' -- AND password = ''
+    # sql = "SELECT rowid, username FROM users WHERE username = %s AND password = %s"
     with connection.cursor() as cursor:
         cursor.execute(sql)
+        # cursor.execute(sql, [username password])
         return cursor.fetchone()
 
 
