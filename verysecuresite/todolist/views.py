@@ -15,6 +15,8 @@ def registerView(request):
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
+        # if len(password) < 8 or username == password:
+        #     return redirect("todolist:register")
         with connection.cursor() as cursor:
             cursor.execute(
                 """INSERT INTO users (username, password) VALUES (%s, %s)""",
