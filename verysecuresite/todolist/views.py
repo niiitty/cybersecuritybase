@@ -1,46 +1,80 @@
-from django import forms
-from django.contrib.auth.forms import UserCreationForm
+import logging
+
+from django.db import connection
 from django.shortcuts import redirect, render
-from .models import Task
+
+
+logger = logging.getLogger(__name__)
 
 
 def indexView(request):
     return render(request, "todolist/index.html")
 
 
-class RegistrationForm(UserCreationForm):
-    email = forms.EmailField()
-
-    def save(self, commit=True):
-        user = super().save(commit=False)
-        user.email = self.cleaned_data.get("email")
-        if commit:
-            user.save()
-        return user
-
-
 def registerView(request):
     if request.method == "POST":
-        form = RegistrationForm(request.POST)
-        if form.is_valid():
-            form.save()
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """INSERT INTO users (username, password) VALUES (%s, %s)""",
+                [username, password],
+            )
             return redirect("todolist:login")
-    else:
-        form = RegistrationForm()
 
-    return render(request, "todolist/register.html", {"form": form})
+    return render(request, "todolist/register.html")
+
+
+def loginView(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = get_user(username, password)
+        if user is not None:
+            request.session["user_id"] = user[0]
+            request.session["username"] = user[1]
+            return redirect("todolist:main")
+        
+        # should at this point log for failed login
+        # logger.info("Failed login attempt to %s", username)
+        return redirect("todolist:login")
+
+    return render(request, "todolist/login.html")
+
+
+def get_user(username, password):
+    sql = f"SELECT rowid, username FROM users WHERE username = '{username}' AND password = '{password}'"
+    # with username input = admin' --
+    # SELECT rowid, username FROM users WHERE username = 'admin' -- AND password = ''
+    with connection.cursor() as cursor:
+        cursor.execute(sql)
+        return cursor.fetchone()
 
 
 def mainView(request):
+    user_id = request.session.get("user_id")
     if request.method == "POST":
-        Task.objects.create(user=request.user, task=request.POST.get("task"))
-    
-    tasks = Task.objects.filter(user=request.user)
-    return render(request, "todolist/main.html", {"tasks": tasks})
+        task = request.POST.get("task")
+        if task:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "INSERT INTO tasks (user_id, task) VALUES (%s, %s)", [user_id, task]
+                )
+
+    tasks = get_tasks(user_id)
+    user = request.session.get("username")
+    return render(request, "todolist/main.html", {"tasks": tasks, "user": user})
+
+
+def get_tasks(user_id):
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT rowid, task FROM tasks WHERE user_id = %s", [user_id])
+        return [{"pk": row[0], "task": row[1]} for row in cursor.fetchall()]
 
 
 def removeView(request, task_id):
-    if request.method == "POST":
-        task = Task.objects.get(pk=task_id)
-        task.delete()
+    if request.method == "GET": # should be post, can delete through url. Also no check on user_id
+        with connection.cursor() as cursor:
+            cursor.execute("DELETE FROM tasks WHERE rowid = %s", [task_id])
     return redirect("todolist:main")

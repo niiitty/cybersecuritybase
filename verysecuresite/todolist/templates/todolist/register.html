@@ -2,15 +2,17 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>Create an account</title>
+        <title>Register</title>
     </head>
     <body>
-        <h1>Create an account</h1>
+        <h2>Register your account</h2>
         <form method="post">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Register</button>
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" required /> <br />
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required /> <br />
+            <input type="submit" value="Register" />
         </form>
-        <p><a href="{% url 'login' %}">Log in</a></p>
     </body>
 </html>

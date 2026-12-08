@@ -5,6 +5,7 @@
         <title>TODO:</title>
     </head>
     <body>
+        logged in as {{user}}
         <form method="post">
             {% csrf_token %}
             <label for="task">Add task to do: </label>
@@ -15,7 +16,7 @@
         {% for task in tasks %}
         <ul>
             <li>
-                <form action="{% url 'todolist:remove' task.pk %}" method="post">
+                <form action="{% url 'todolist:remove' task.pk %}" method="get">
                     {% csrf_token %}
                     <label for="remove-task">{{task.task}}</label>
                     <input type="submit" value="Done" />
