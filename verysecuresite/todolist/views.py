@@ -74,7 +74,9 @@ def get_tasks(user_id):
 
 
 def removeView(request, task_id):
+    # user_id = request.session.get("user_id")
     if request.method == "GET": # should be post, can delete through url. Also no check on user_id
         with connection.cursor() as cursor:
+            # cursor.execute("DELETE FROM tasks WHERE rowid = %s AND user_id = %s", [task_id, user_id])
             cursor.execute("DELETE FROM tasks WHERE rowid = %s", [task_id])
     return redirect("todolist:main")
