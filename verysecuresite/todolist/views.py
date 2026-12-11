@@ -1,10 +1,10 @@
-import logging
+# import logging
 
 from django.db import connection
 from django.shortcuts import redirect, render
 
 
-logger = logging.getLogger(__name__)
+# logger = logging.getLogger(__name__)
 
 
 def indexView(request):
@@ -37,7 +37,7 @@ def loginView(request):
             request.session["user_id"] = user[0]
             request.session["username"] = user[1]
             return redirect("todolist:main")
-        
+
         # should at this point log for failed login
         # logger.info("Failed login attempt to %s", username)
         return redirect("todolist:login")
