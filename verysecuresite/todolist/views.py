@@ -47,12 +47,11 @@ def loginView(request):
 
 def get_user(username, password):
     sql = f"SELECT rowid, username FROM users WHERE username = '{username}' AND password = '{password}'"
-    # with username input = admin' --
-    # SELECT rowid, username FROM users WHERE username = 'admin' -- AND password = ''
     # sql = "SELECT rowid, username FROM users WHERE username = %s AND password = %s"
+
     with connection.cursor() as cursor:
         cursor.execute(sql)
-        # cursor.execute(sql, [username password])
+        # cursor.execute(sql, [username, password])
         return cursor.fetchone()
 
 
@@ -79,7 +78,8 @@ def get_tasks(user_id):
 
 def removeView(request, task_id):
     # user_id = request.session.get("user_id")
-    if request.method == "GET": # should be post, can delete through url. Also no check on user_id
+    # if request.method == "POST":
+    if request.method == "GET":
         with connection.cursor() as cursor:
             # cursor.execute("DELETE FROM tasks WHERE rowid = %s AND user_id = %s", [task_id, user_id])
             cursor.execute("DELETE FROM tasks WHERE rowid = %s", [task_id])
