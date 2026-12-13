@@ -117,7 +117,7 @@ def removeView(request, task_id):
     if request.method == "GET":
         with connection.cursor() as cursor:
             # result = cursor.execute("SELECT user_id FROM tasks WHERE rowid = %s", [task_id]).fetchone()
-            # if user_id != result:
+            # if user_id != result[0]:
             #     logger.warning("Failed attempt to delete task id: %s", task_id)
             #     raise PermissionDenied()
             # cursor.execute("DELETE FROM tasks WHERE rowid = %s AND user_id = %s", [task_id, user_id])
