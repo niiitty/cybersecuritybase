@@ -28,12 +28,12 @@ def registerView(request):
                 """INSERT INTO users (username, password) VALUES (%s, %s)""",
                 [username, password],
             )
-            return redirect("todolist:login")
 
             # cursor.execute(
             #     """INSERT INTO users (username, password) VALUES (%s, %s)""",
             #     [username, password_hash],
             # )
+            return redirect("todolist:login")
 
 
     return render(request, "todolist/register.html")
@@ -45,6 +45,8 @@ def loginView(request):
         password = request.POST.get("password")
 
         # encoded_password = get_password_hash(username)
+        # if not encoded_password:
+        #     return redirect("todolist:login")
         # if check_password(password, encoded_password):
         #     user = get_user2(username)
         #     request.session["user_id"] = user[0]
