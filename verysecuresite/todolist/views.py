@@ -5,6 +5,7 @@ from django.shortcuts import redirect, render
 # from django.contrib.auth.hashers import make_password, check_password
 # from django.core.exceptions import PermissionDenied
 
+# from django_ratelimit.decorators import ratelimit
 
 # logger = logging.getLogger(__name__)
 
@@ -37,7 +38,7 @@ def registerView(request):
 
     return render(request, "todolist/register.html")
 
-
+# @ratelimit(key="user_or_ip", rate="10/m")
 def loginView(request):
     if request.method == "POST":
         username = request.POST.get("username")
