@@ -15,4 +15,5 @@ uv sync
 uv run python3 manage.py runserver
 ```
 to start the server.
+
 5. Use the app at http://127.0.0.1:8000/
