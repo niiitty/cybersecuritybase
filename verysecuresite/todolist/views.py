@@ -3,6 +3,7 @@
 from django.db import connection
 from django.shortcuts import redirect, render
 # from django.contrib.auth.hashers import make_password, check_password
+# from django.core.exceptions import PermissionDenied
 
 
 # logger = logging.getLogger(__name__)
@@ -55,8 +56,7 @@ def loginView(request):
             request.session["username"] = user[1]
             return redirect("todolist:main")
 
-        # should at this point log for failed login
-        # logger.info("Failed login attempt to %s", username)
+        # logger.info("Failed login attempt with username: %s", username)
         return redirect("todolist:login")
 
     return render(request, "todolist/login.html")
@@ -115,6 +115,11 @@ def removeView(request, task_id):
     # if request.method == "POST":
     if request.method == "GET":
         with connection.cursor() as cursor:
+            # result = cursor.execute("SELECT user_id FROM tasks WHERE rowid = %s", [task_id]).fetchone()
+            # if user_id != result:
+            #     logger.warning("Failed attempt to delete task id: %s", task_id)
+            #     raise PermissionDenied()
             # cursor.execute("DELETE FROM tasks WHERE rowid = %s AND user_id = %s", [task_id, user_id])
             cursor.execute("DELETE FROM tasks WHERE rowid = %s", [task_id])
+        # logger.info("task id %s successfully deleted", task_id)
     return redirect("todolist:main")
